@@ -1,0 +1,5 @@
+package com.jsp.mealdb.dto;
+
+public class CategoryMeal {
+
+}

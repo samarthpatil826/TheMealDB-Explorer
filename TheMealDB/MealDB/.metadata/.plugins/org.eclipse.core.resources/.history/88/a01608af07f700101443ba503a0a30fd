@@ -1,0 +1,12 @@
+<div style="
+    background:#2c3e50;
+    padding:15px;
+    color:white;
+    text-align:center;
+">
+    <h2>TheMealDB Explorer</h2>
+
+    <a href="/home" style="color:white;margin:0 10px;">Home</a>
+    <a href="/all" style="color:white;margin:0 10px;">Categories</a>
+    <a href="/random" style="color:white;margin:0 10px;">Random Meal</a>
+</div>

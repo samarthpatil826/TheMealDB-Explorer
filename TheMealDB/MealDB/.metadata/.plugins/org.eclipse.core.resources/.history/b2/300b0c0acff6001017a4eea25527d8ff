@@ -1,0 +1,29 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TheMealDB Explorer</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>TheMealDB Explorer 🍽️</h1>
+
+<hr>
+
+<h3>Search Meal</h3>
+<form action="/search" method="get">
+    <input type="text" name="name" placeholder="Enter meal name" required />
+    <button type="submit">Search</button>
+</form>
+
+<br><br>
+
+
+<h3>Random Meal</h3>
+<form action="/ui/random" method="get">
+    <button type="submit">I'm Feeling Hungry</button>
+</form>
+
+</body>
+</html>

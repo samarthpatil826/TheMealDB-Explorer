@@ -1,0 +1,16 @@
+spring.application.name=mealDb
+
+server.port=8080
+spring.mvc.view.prefix=/WEB-INF/views/
+spring.mvc.view.suffix=.jsp
+
+
+themealdb.base-url=https://www.themealdb.com/api/json/v1/1
+
+spring.cache.type=caffeine
+spring.cache.caffeine.spec=maximumSize=100, expireAfterWrite=10m
+
+spring.cache.type=simple
+spring.cache.cache-names=meals,categories
+spring.cache.simple.maximum-size=100
+

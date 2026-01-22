@@ -1,0 +1,86 @@
+<%@ include file="header.jsp" %>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+    }
+
+    h1 {
+        margin-top: 0;
+    }
+
+    .card {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+
+    input[type="text"] {
+        padding: 10px;
+        width: 250px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    button {
+        padding: 10px 16px;
+        background: #3498db;
+        border: none;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #2980b9;
+    }
+
+    .link-btn {
+        display: inline-block;
+        margin-top: 10px;
+        color: #3498db;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .link-btn:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="container">
+
+    <h1>Explore Meals 🍜</h1>
+    <p>Search meals, browse categories, or discover something random.</p>
+
+    <!-- Search Card -->
+    <div class="card">
+        <h3>🔍 Search Meal</h3>
+        <form action="/search" method="get">
+            <input type="text" name="meal" placeholder="Enter meal name" required>
+            <button type="submit">Search</button>
+        </form>
+        <a class="link-btn" href="/all">Browse Categories →</a>
+    </div>
+
+    <!-- Random Card -->
+    <div class="card">
+        <h3>🎲 Random Meal</h3>
+        <p>Feeling hungry? Let us decide for you.</p>
+        <a href="/random">
+            <button>I'm Feeling Hungry</button>
+        </a>
+    </div>
+
+</div>

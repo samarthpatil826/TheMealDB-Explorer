@@ -1,0 +1,54 @@
+package com.jsp.mealdb.service;
+
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.stereotype.Service;
+
+import com.jsp.mealdb.client.MealDbClient;
+import com.jsp.mealdb.dto.MealResponse;
+
+@Service
+public class MealServiceImpl implements MealService {
+	
+	private final MealDbClient md;
+	
+	public MealServiceImpl(MealDbClient md) {
+		
+		this.md=md;
+	}
+
+	@Override
+	@Cacheable(cacheNames = "foodByName", key = "#name")
+	public String searchByName(String name) {
+		
+		return md.searchByName(name);
+	}
+
+	@Override
+	@Cacheable(cacheNames = "foodById", key = "#id")
+	public String searchById(String id) {
+		
+		return md.getById(id);
+	}
+
+	@Override
+	@Cacheable(cacheNames = "randomMeal")
+	public MealResponse getRandomMeals() {
+		// TODO Auto-generated method stub
+		return md.getRandomMeal();
+	}
+
+	@Override
+	@Cacheable(cacheNames = "allCategories")
+	public String getAllCategories() {
+		// TODO Auto-generated method stub
+		return md.getCategories();
+	}
+
+	@Override
+	@Cacheable(cacheNames = "foodByCategory", key = "#category")
+	public String getMealByCategory(String category) {
+		// TODO Auto-generated method stub
+		return md.getByCategory(category);
+	}
+
+}

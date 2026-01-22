@@ -1,0 +1,35 @@
+package com.jsp.mealdb.service;
+
+public class MealServiceImpl implements MealService {
+
+	@Override
+	public String searchByName(String name) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String searchById(String id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String getRandomMeal() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String getCategories() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String getByCategory(String category) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

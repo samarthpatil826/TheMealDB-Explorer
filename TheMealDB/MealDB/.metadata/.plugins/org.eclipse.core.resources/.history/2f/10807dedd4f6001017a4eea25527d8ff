@@ -1,0 +1,46 @@
+package com.jsp.mealdb.client;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestTemplate;
+
+
+@Component
+public class MealDbClient {
+	
+	
+	 private final RestTemplate rTemp;
+	 
+	 private final String baseUrl;
+
+	    public MealDbClient(RestTemplate restTemplate, @Value("${themealdb.base-url}") String baseUrl) {
+	        this.rTemp = restTemplate;
+	        this.baseUrl = baseUrl;
+	    }
+	
+	 
+	public String searchByName(String name) {
+		
+		return rTemp.getForObject(baseUrl + "/search.php?s={name}", String.class,name);
+	}
+	
+	public String getById(String id) {
+		
+		return rTemp.getForObject(baseUrl + "/lookup.php?s={id}", String.class,id);
+	}
+	
+	public String getRandomMeal() {
+		
+		return rTemp.getForObject(baseUrl + "/random.php", String.class);
+	}
+	
+	public String getByCategory(String cate) {
+		
+		return rTemp.getForObject(baseUrl + "/filter.php?c={cate}", String.class, cate);
+	}
+	
+	public String getCategories() {
+		
+		return rTemp.getForObject(baseUrl + "/categories.php", String.class);
+	}
+}

@@ -1,0 +1,14 @@
+package com.jsp.mealdb.dto;
+
+public class CategoryMealResponse {
+
+	private List<CategoryMeal> meals;
+
+    public List<CategoryMeal> getMeals() {
+        return meals;
+    }
+
+    public void setMeals(List<CategoryMeal> meals) {
+        this.meals = meals;
+    }
+}

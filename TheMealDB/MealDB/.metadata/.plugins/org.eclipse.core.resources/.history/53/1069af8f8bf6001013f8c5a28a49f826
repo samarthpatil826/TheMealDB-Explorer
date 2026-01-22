@@ -1,0 +1,5 @@
+package com.jsp.mealdb.client;
+
+public class MealDbClient {
+
+}

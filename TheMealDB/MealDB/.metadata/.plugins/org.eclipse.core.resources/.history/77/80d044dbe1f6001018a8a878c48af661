@@ -1,0 +1,18 @@
+package com.jsp.mealdb.dto;
+
+import java.util.List;
+
+public class MealResponse {
+
+	private List<Meal> foods;
+	
+	public List<Meal> getMeal(){
+		
+		return foods;
+	}
+	
+	public void setMeal(List<Meal> meal) {
+		
+		this.foods=meal;
+	}
+}

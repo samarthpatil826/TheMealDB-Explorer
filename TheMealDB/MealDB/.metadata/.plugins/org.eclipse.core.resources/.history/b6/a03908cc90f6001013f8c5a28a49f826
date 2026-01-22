@@ -1,0 +1,15 @@
+package com.jsp.mealdb.service;
+
+public interface MealService {
+	
+	String searchByName(String name);
+	
+	String searchById(String id);
+	
+	String getRandomMeal();
+	
+	String getCategories();
+	
+	String getByCategory(String category);
+
+}

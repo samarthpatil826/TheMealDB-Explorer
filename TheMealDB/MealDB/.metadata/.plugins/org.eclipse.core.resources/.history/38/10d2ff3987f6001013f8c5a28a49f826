@@ -1,0 +1,12 @@
+package com.jsp.mealdb.config;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class WebClientConfiguration {
+	
+	@Value("${themealdb.base-url}")
+	private String baseUrl;
+
+}

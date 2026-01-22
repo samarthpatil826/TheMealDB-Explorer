@@ -1,0 +1,5 @@
+package com.jsp.mealdb.controller;
+
+public class MealController {
+
+}

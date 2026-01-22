@@ -1,0 +1,17 @@
+package com.jsp.mealdb.dto;
+
+import java.util.List;
+
+public class CategoryAllResponse {
+	
+	 private List<CategoryAll> categories;
+
+	    public List<CategoryAll> getCategories() {
+	        return categories;
+	    }
+
+	    public void setCategories(List<CategoryAll> categories) {
+	        this.categories = categories;
+	    }
+
+}

@@ -1,0 +1,47 @@
+package com.jsp.mealdb.service;
+
+import org.springframework.stereotype.Service;
+
+import com.jsp.mealdb.client.MealDbClient;
+
+@Service
+public class MealServiceImpl implements MealService {
+	
+	private final MealDbClient md;
+	
+	public MealServiceImpl(MealDbClient md) {
+		
+		this.md=md;
+	}
+
+	@Override
+	public String searchByName(String name) {
+		
+		return md.searchByName(name);
+	}
+
+	@Override
+	public String searchById(String id) {
+		
+		return md.getById(id);
+	}
+
+	@Override
+	public String getRandomMeals() {
+		// TODO Auto-generated method stub
+		return md.getRandomMeal();
+	}
+
+	@Override
+	public String getAllCategories() {
+		// TODO Auto-generated method stub
+		return md.getCategories();
+	}
+
+	@Override
+	public String getMealByCategory(String category) {
+		// TODO Auto-generated method stub
+		return md.getByCategory(category);
+	}
+
+}

@@ -1,0 +1,50 @@
+package com.jsp.mealdb.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.jsp.mealdb.service.MealService;
+
+@RestController
+public class MealController {
+	
+	private final MealService ms;
+	
+	public MealController(MealService ms) {
+		
+		this.ms=ms;
+	}
+	
+	@GetMapping("/search")
+	public String searchMealByName(@RequestParam String name) {
+		
+		return ms.searchByName(name);
+	}
+	
+	@GetMapping("/id/{id}")
+	public String searchById(@PathVariable String id) {
+		
+		return ms.searchById(id);
+	}
+	
+	@GetMapping("/random")
+	public String getRandomFood() {
+		
+		return ms.getRandomMeals();
+	}
+	
+	@GetMapping("/allcategories")
+	public String getAllFoodCategories() {
+		
+		return ms.getAllCategories();
+	}
+	
+	@GetMapping("/category/{category}")
+	public String getFoodBYCategory(@PathVariable String category) {
+		
+		return ms.getMealByCategory(category);
+	}
+
+}

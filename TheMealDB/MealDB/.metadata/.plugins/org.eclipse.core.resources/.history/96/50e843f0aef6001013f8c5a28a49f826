@@ -1,0 +1,5 @@
+spring.application.name=mealDb
+
+server.port=8080
+
+themealdb.base-url=https://www.themealdb.com/api/json/v1/1

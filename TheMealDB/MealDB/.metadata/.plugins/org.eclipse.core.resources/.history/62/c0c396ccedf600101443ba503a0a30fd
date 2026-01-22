@@ -1,0 +1,57 @@
+package com.jsp.mealdb.view;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.jsp.mealdb.dto.MealDto;
+import com.jsp.mealdb.dto.MealResponse;
+import com.jsp.mealdb.service.MealService;
+
+@Controller
+public class MealViewController {
+	
+	private final MealService ms;
+	
+	
+	public MealViewController(MealService ms) {
+		
+		this.ms=ms;
+	}
+	
+	@GetMapping("/home")
+	public String mainPage() {
+		
+		return "index";
+	}
+	
+	@GetMapping("/search")
+	public String searchFood(@RequestParam String meal, Model m) {
+		
+		MealResponse mres = ms.searchByName(meal);
+		MealDto res = mres.getMeals().get(0);
+		
+		m.addAttribute("result", res);
+		
+		return "searchFood";
+	}
+	
+	@GetMapping("/random")
+	public String randomFood(Model m) {
+		
+		MealResponse response = ms.getRandomMeals();
+		if (response == null || response.getMeals() == null || response.getMeals().isEmpty()) {
+            m.addAttribute("error", "No random meal found");
+            return "error";
+        }
+		
+		
+		MealDto meal = response.getMeals().get(0);
+		m.addAttribute("meal", meal);
+		
+		return "random";
+	}
+	
+
+}

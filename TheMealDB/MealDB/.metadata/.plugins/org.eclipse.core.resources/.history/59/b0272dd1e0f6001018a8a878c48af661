@@ -1,0 +1,10 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" %>
+<html>
+<head>
+    <title>Random Meal</title>
+</head>
+<body>
+    <h1>Random Meal API Response</h1>
+    <pre>${random}</pre>
+</body>
+</html>
